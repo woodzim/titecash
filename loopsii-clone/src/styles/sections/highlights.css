@@ -1,0 +1,127 @@
+.highlights_step {
+  font-size: calc(22 * var(--hand-scale) * var(--spacing));
+  line-height: calc(37.4 * var(--spacing));
+}
+@media screen and (width<=1023px) {
+  .highlights_step {
+    font-size: calc(16 * var(--hand-scale) * var(--spacing));
+    line-height: calc(27.2 * var(--spacing));
+  }
+}
+.highlights_step-total {
+  font-size: calc(14 * var(--hand-scale) * var(--spacing));
+  line-height: calc(23.8 * var(--spacing));
+}
+@media screen and (width<=1023px) {
+  .highlights_step-total {
+    font-size: calc(12 * var(--hand-scale) * var(--spacing));
+    line-height: calc(20.4 * var(--spacing));
+  }
+}
+.highlights_card-title {
+  font-size: calc(34 * var(--spacing));
+  font-variation-settings: "wght" 600;
+  line-height: 1.1;
+}
+@media screen and (width<=1023px) {
+  .highlights_card-title {
+    font-size: calc(28 * var(--spacing));
+  }
+}
+@media screen and (width<=479px) {
+  .highlights_card-title {
+    max-width: calc(var(--spacing) * 261);
+    font-size: calc(20 * var(--spacing));
+    text-wrap: balance;
+  }
+}
+.highlights_media {
+  container-type: inline-size;
+}
+.feature-visual {
+  --spacing: calc(100cqw / 755);
+}
+@media screen and (width<=1023px) {
+  .feature-visual {
+    --spacing: calc(100cqw / 971);
+  }
+}
+@media screen and (width<=479px) {
+  .feature-visual {
+    --spacing: calc(100cqw / 635);
+  }
+}
+.unit-pos {
+  left: calc(var(--spacing) * var(--x));
+  top: calc(var(--spacing) * var(--y));
+  position: absolute;
+}
+.unit-w {
+  width: calc(var(--spacing) * var(--w));
+}
+.timeline_world {
+  transform: translateX(calc(var(--spacing) * var(--shift) * -1));
+}
+.requests_list {
+  perspective: calc(var(--spacing) * 900);
+}
+.requests_fade {
+  background: linear-gradient(to bottom, var(--color-grey), transparent);
+}
+.requests_fade--bottom {
+  background: linear-gradient(to top, var(--color-grey), transparent);
+}
+.agent_thread {
+  transform: translateY(calc(var(--spacing) * var(--shift)));
+}
+.agent_fade {
+  background: linear-gradient(to bottom, var(--color-grey), transparent);
+}
+.dictate_text {
+  font-size: calc(30 * var(--spacing));
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.dictate_area {
+  font-size: calc(20 * var(--spacing));
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+.dictate_gap {
+  margin-top: 0.7em;
+}
+.dictate_area > .dictate_word {
+  white-space: nowrap;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.dictate_measure {
+  visibility: hidden;
+  position: absolute;
+  inset: 0 0 auto;
+}
+.dictate_measure .dictate_word {
+  display: inline-block;
+}
+.dictate_pill {
+  transform-origin: 50% 100%;
+}
+.dictate:is(.is-pill, .is-polish) .dictate_stage {
+  display: flex;
+}
+.dictate:is(.is-pill, .is-polish) .dictate_frame {
+  display: none;
+}
+.dictate.is-polish .dictate_word {
+  overflow-clip-margin: 0.3em;
+  white-space: nowrap;
+  vertical-align: top;
+  margin-right: 0.26em;
+  overflow: clip;
+}
+/* Utilitas acuan `border-0.5` = calc(var(--spacing) * .5); belum dihasilkan Tailwind clone. */
+.feature-visual .border-0\.5 {
+  border-style: solid;
+  border-width: calc(var(--spacing) * 0.5);
+}

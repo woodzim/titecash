@@ -1,0 +1,18 @@
+.folders_tile {
+  container-type: inline-size;
+}
+.folders_stack {
+  --spacing: calc(100cqw / 910);
+  font-variation-settings: normal;
+  line-height: 1.2;
+}
+.folders_item {
+  --hover: 0;
+  transform: translateY(calc((var(--top) + var(--hover)) * var(--spacing)));
+  will-change: transform;
+  top: 0;
+}
+.folders_label {
+  left: calc(var(--x) * var(--spacing));
+  font-size: calc(22 * var(--hand-scale) * var(--spacing));
+}
