@@ -24,7 +24,7 @@ export function DashboardMarkup({ ref }: { ref?: Ref<HTMLElement> }) {
                 </div>
                 <aside className="absolute left-10 top-0 flex h-1080 w-58 flex-col bg-[#efefef]">
                   <div className="flex h-75 items-center px-19 pt-10">
-                    <img className="size-20 max-w-none" src="/dashboard/logo-mark.svg" alt="" width="679" height="666" />
+                    <img className="size-20 max-w-none" src="/dashboard/logo-mark.svg" alt="" width="1080" height="852" />
                   </div>
                   <div className="p-10">
                     <div className="flex h-41 w-full items-center rounded-10 border border-solid border-[#e7e7e7] px-8">

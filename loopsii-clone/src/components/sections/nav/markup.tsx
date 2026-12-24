@@ -10,11 +10,11 @@ export function NavMarkup({ ref }: { ref?: Ref<HTMLDivElement> }) {
             <div className="flex items-center justify-between py-13 pr-13 pl-25 l:py-5 l:pr-5 s:py-4 s:pr-4 s:pl-20">
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- klik ditangani Lenis */}
               <a href="/" data-track="nav-logo" className="nav_logo w-113 relative z-2 shrink-0 s:w-[calc(var(--spacing)*83.33)]" aria-label="TiteCash">
-                <span className="nav_logo-art relative block w-full" style={{ aspectRatio: "1200/255" }} aria-hidden="true">
+                <span className="nav_logo-art relative block w-full" style={{ aspectRatio: "1080/234.18" }} aria-hidden="true">
                   {/* eslint-disable-next-line @next/next/no-img-element -- wordmark kecil, dua versi warna ditumpuk */}
-                  <img src="/brand/titecash-logo.webp" alt="" width={1200} height={255} decoding="async" fetchPriority="high" className="absolute inset-0 size-full" style={{ opacity: "calc(1 - var(--nav-inverse, 0))" }} />
+                  <img src="/brand/titecash-logo.svg" alt="" width={1080} height={234} decoding="async" fetchPriority="high" className="absolute inset-0 size-full" style={{ opacity: "calc(1 - var(--nav-inverse, 0))" }} />
                   {/* eslint-disable-next-line @next/next/no-img-element -- versi putih untuk latar gelap (--nav-inverse) */}
-                  <img src="/brand/titecash-logo-white.webp" alt="" width={1200} height={255} decoding="async" className="absolute inset-0 size-full" style={{ opacity: "var(--nav-inverse, 0)" }} />
+                  <img src="/brand/titecash-logo-white.svg" alt="" width={1080} height={234} decoding="async" className="absolute inset-0 size-full" style={{ opacity: "var(--nav-inverse, 0)" }} />
                 </span>
               </a>
               <nav className="nav_links absolute top-1/2 left-1/2 z-2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-60 l:hidden" aria-label="Sections">
