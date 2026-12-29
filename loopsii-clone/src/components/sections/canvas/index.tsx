@@ -3,7 +3,7 @@
 import { app } from "@/lib/app"
 import { useEffect, useRef } from "react"
 import { setGLWorld } from "./gl-store"
-import { wireSections } from "./gl/wiring"
+import { prepareGrid, wireSections } from "./gl/wiring"
 import { GLWorld } from "./gl/world"
 import { CanvasMarkup } from "./markup"
 
@@ -30,6 +30,7 @@ export function Canvas() {
       return
     }
     setGLWorld(world)
+    prepareGrid(world)
 
     let unwire: (() => void) | null = null
     const offLoaded = app.when("loaded", () => {

@@ -10,12 +10,10 @@ const MINI_ON = 100
 const MINI_OFF = 60
 const MINI_PAD = 4
 const MINI_SCALE = 0.7
-/** Cadangan bila id bagian belum mengikuti nama tautan nav (mis. bagian "Kenapa TiteCash"). */
-const SECTION_FALLBACK: Record<string, string> = { "kenapa-titecash": "section.stack" }
-
+/** Bagian tujuan tautan nav di halaman ini (null = tautan menuju halaman lain). */
 function navTarget(id: string | undefined) {
   if (!id) return null
-  return document.getElementById(id) ?? (SECTION_FALLBACK[id] ? document.querySelector<HTMLElement>(SECTION_FALLBACK[id]) : null)
+  return document.getElementById(id)
 }
 
 /**
@@ -49,6 +47,7 @@ class NavController {
     this.reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     this.logo?.addEventListener("click", this.onLogo)
     this.links.forEach((l) => l.addEventListener("click", this.onLink))
+    this.markCurrent()
     this.held = !app.loaded
     this.state = { shown: this.held ? 0 : 1 }
     this.target = this.state.shown
@@ -64,6 +63,15 @@ class NavController {
     window.addEventListener("scroll", this.onMini, { passive: true })
     this.onMini()
     gsap.ticker.add(this.invert)
+  }
+
+  /** Tandai tautan halaman yang sedang dibuka (`aria-current="page"`). */
+  private markCurrent() {
+    this.links.forEach((l) => {
+      const url = new URL(l.href, location.href)
+      if (!url.hash && url.pathname === location.pathname) l.setAttribute("aria-current", "page")
+      else l.removeAttribute("aria-current")
+    })
   }
 
   private onLogo = (e: MouseEvent) => {

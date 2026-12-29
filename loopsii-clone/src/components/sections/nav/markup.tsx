@@ -17,14 +17,16 @@ export function NavMarkup({ ref }: { ref?: Ref<HTMLDivElement> }) {
                   <img src="/brand/titecash-logo-white.svg" alt="" width={1080} height={234} decoding="async" className="absolute inset-0 size-full" style={{ opacity: "var(--nav-inverse, 0)" }} />
                 </span>
               </a>
-              <nav className="nav_links absolute top-1/2 left-1/2 z-2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-60 l:hidden" aria-label="Sections">
-                <a className="nav_link" data-module="WeightHover" href="#kenapa-titecash" data-nav-link="kenapa-titecash" data-track="nav-kenapa-titecash">
-                  Kenapa TiteCash
+              <nav className="nav_links absolute top-1/2 left-1/2 z-2 flex -translate-x-1/2 -translate-y-1/2 items-center gap-60 l:hidden" aria-label="Menu utama">
+                <a className="nav_link" data-module="WeightHover" href="/tentang" data-nav-link="tentang" data-track="nav-tentang">
+                  Tentang
                 </a>
-                <a className="nav_link" data-module="WeightHover" href="#features" data-nav-link="features" data-track="nav-features">
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- muat ulang penuh: loader & runtime animasi tiap halaman perlu mulai dari awal */}
+                <a className="nav_link" data-module="WeightHover" href="/#features" data-nav-link="features" data-track="nav-features">
                   Modul
                 </a>
-                <a className="nav_link" data-module="WeightHover" href="#pricing" data-nav-link="pricing" data-track="nav-pricing">
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- muat ulang penuh: loader & runtime animasi tiap halaman perlu mulai dari awal */}
+                <a className="nav_link" data-module="WeightHover" href="/#pricing" data-nav-link="pricing" data-track="nav-pricing">
                   Paket
                 </a>
               </nav>
@@ -138,6 +140,9 @@ export function NavMarkup({ ref }: { ref?: Ref<HTMLDivElement> }) {
           </p>
         </div>
         <div className="flex flex-col items-end gap-[0.625em] s:order-first s:flex-row s:justify-between">
+          <a href="/tentang" data-track="nav-about" data-module="WeightHover" className="go">
+            Tentang Kami
+          </a>
           <a href="#" data-track="nav-privacy" data-module="WeightHover" className="go">
             Kebijakan Privasi
           </a>

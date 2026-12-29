@@ -1,8 +1,10 @@
 // File ini dibuat otomatis dari markup acuan (html2jsx). Edit seperlunya.
 import type { Ref } from "react"
 
-/** Pertanyaan FAQ (urutan tampil). Item pertama terbuka saat awal. */
-const FAQS = [
+export type FaqItem = { id: string; q: string; a: string }
+
+/** Pertanyaan FAQ beranda (urutan tampil). Item pertama terbuka saat awal. */
+export const HOME_FAQS: FaqItem[] = [
   {
     id: "about",
     q: "Apa itu TiteCash?",
@@ -40,42 +42,58 @@ const FAQS = [
   },
 ]
 
-const JSON_LD = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQS.map(({ q, a }) => ({
-    "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
-  })),
-}).replace(/</g, "\\u003c")
+function jsonLd(items: FaqItem[]) {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ q, a }) => ({
+      "@type": "Question",
+      name: q,
+      acceptedAnswer: { "@type": "Answer", text: a },
+    })),
+  }).replace(/</g, "\\u003c")
+}
 
-export function FaqMarkup({ ref }: { ref?: Ref<HTMLElement> }) {
+export type FaqProps = {
+  /** id section (anchor). */
+  id?: string
+  note?: string
+  heading?: string
+  items?: FaqItem[]
+}
+
+export function FaqMarkup({
+  ref,
+  id = "faq",
+  note = "FAQ",
+  heading = "Pertanyaan umum, jawaban yang jelas.",
+  items = HOME_FAQS,
+}: FaqProps & { ref?: Ref<HTMLElement> }) {
   return (
-    <section ref={ref} id="faq" className="faq relative z-2 py-section">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON_LD }} />
+    <section ref={ref} id={id} className="faq relative z-2 py-section">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(items) }} />
       <div className="container max-w-none px-cont">
         <div className="grid grid-cols-2 gap-20 l:flex l:flex-col l:gap-0">
           <div className="faq_intro flex flex-col gap-16 pc:sticky pc:self-start l:mb-100 s:mb-50 s:gap-20">
             <p className="faq_note text-note font-hand">
-              FAQ
+              {note}
             </p>
             <h2 className="h2 faq_heading max-w-560 s:max-w-329">
-              Pertanyaan umum, jawaban yang jelas.
+              {heading}
             </h2>
           </div>
           <div className="faq_list flex flex-col">
-            {FAQS.map(({ id, q, a }, i) => {
+            {items.map(({ id: fid, q, a }, i) => {
               const open = i === 0
               return (
-                <div key={id} id={`faq-${id}`} className={`faq_item border-b border-black/20 py-24 l:py-20${open ? " is-open" : ""}`}>
-                  <div className="faq_aside relative pr-60 s:pr-56" data-track={`faq-${id}`}>
+                <div key={fid} id={`faq-${fid}`} className={`faq_item border-b border-black/20 py-24 l:py-20${open ? " is-open" : ""}`}>
+                  <div className="faq_aside relative pr-60 s:pr-56" data-track={`faq-${fid}`}>
                     <h3 className="h3 faq_question">
                       {q}
                     </h3>
-                    <button type="button" className="faq_toggle absolute top-0 right-0 size-36 s:size-28" aria-expanded={open} aria-controls={`faq-${id}-answer`} aria-label={q} />
+                    <button type="button" className="faq_toggle absolute top-0 right-0 size-36 s:size-28" aria-expanded={open} aria-controls={`faq-${fid}-answer`} aria-label={q} />
                   </div>
-                  <div className="faq_body" id={`faq-${id}-answer`} role="region" aria-label={q} inert={!open}>
+                  <div className="faq_body" id={`faq-${fid}-answer`} role="region" aria-label={q} inert={!open}>
                     <div className="faq_body-inner">
                       <p className="faq_answer max-w-720 pt-16 pr-60 l:pr-0">
                         {a}

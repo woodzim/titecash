@@ -15,6 +15,7 @@
 @import "../styles/sections/testimonials.css";
 @import "../styles/sections/faq.css";
 @import "../styles/sections/outro-footer.css";
+@import "../styles/sections/about.css";
 
 /*
  * Breakpoint situs bersifat max-width:
@@ -48,6 +49,9 @@
   --color-sky: #d6e3f7;
   --color-steel: #9db8e3;
   --color-sage: #a9c1ec;
+  /* Biru brand TiteCash. */
+  --color-brand: #004aad;
+  --color-brand-dark: #063e91;
   --color-border: silver;
   --color-border-light: color-mix(in srgb, currentColor 20%, transparent);
 

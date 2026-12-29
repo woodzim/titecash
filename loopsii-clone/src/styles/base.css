@@ -589,8 +589,8 @@ main {
 }
 .grid-lines {
   background-image:
-    linear-gradient(90deg, #ff6e6e26 1px, #0000 1px),
-    linear-gradient(#ff6e6e26 1px, #0000 1px);
+    linear-gradient(90deg, #3d78d626 1px, #0000 1px),
+    linear-gradient(#3d78d626 1px, #0000 1px);
   background-size: 34px 34px;
 }
 .grid-band {
@@ -770,6 +770,21 @@ body {
   color: var(--nav-ink);
   white-space: nowrap;
   line-height: 1.3;
+}
+.nav_link {
+  position: relative;
+}
+/* Halaman yang sedang dibuka: titik oranye di bawah tautan. */
+.nav_link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.5em;
+  width: max(4px, calc(5 * var(--spacing)));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-main);
+  transform: translateX(-50%);
 }
 .nav_panel {
   visibility: hidden;

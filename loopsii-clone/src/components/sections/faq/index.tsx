@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 import { app } from "@/lib/app"
 import { ScrollTrigger } from "@/lib/gsap"
-import { FaqMarkup } from "./markup"
+import { FaqMarkup, type FaqProps } from "./markup"
 
 /** Ruang yang ditempati nav di atas layar (situs acuan: `app.nav.room`). */
 function navRoom() {
@@ -21,7 +21,7 @@ function navRoom() {
  * (`.faq_item.is-open` di faq.css); JS mengatur kelas, aria, `inert`, menjaga item tetap terlihat,
  * dan memesan `min-height` daftar supaya tinggi bagian tidak berubah saat item dibuka/ditutup.
  */
-export function Faq() {
+export function Faq(props: FaqProps) {
   const ref = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -89,5 +89,5 @@ export function Faq() {
     }
   }, [])
 
-  return <FaqMarkup ref={ref} />
+  return <FaqMarkup ref={ref} {...props} />
 }

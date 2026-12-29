@@ -2,9 +2,19 @@ import { gsap, ScrollTrigger } from "@/lib/gsap"
 import type { GLWorld } from "./world"
 
 /**
- * Perilaku canvas yang di situs acuan dipicu dari bagian lain (hero/intro/distraction/app demo/
- * folders/roadmap). Di sini dipasang terpusat dengan membaca DOM, supaya grid & latar hijau
- * tetap muncul di tempat yang sama tanpa mengubah komponen bagian lain.
+ * Halaman tanpa hero beranda: grid tidak ditampilkan penuh layar, hanya sebagai pita di elemen
+ * `[data-grid-band]`. Dipanggil segera setelah canvas dibuat, sebelum halaman tampil.
+ */
+export function prepareGrid(world: GLWorld) {
+  if (document.querySelector(".hero_bottom")) return
+  world.grid.autoClip = false
+  world.grid.mesh.visible = false
+}
+
+/**
+ * Perilaku canvas yang dipicu dari bagian lain (hero/intro/distraction/app demo/folders/roadmap,
+ * dan `[data-grid-band]` di halaman lain). Dipasang terpusat dengan membaca DOM, supaya grid &
+ * latar sel tetap muncul di tempat yang sama tanpa mengubah komponen bagian lain.
  * Semua trigger memakai refreshPriority rendah agar dihitung setelah pin milik bagian lain.
  */
 export function wireSections(world: GLWorld) {
@@ -98,6 +108,7 @@ export function wireSections(world: GLWorld) {
   }
   const folders = q(".folders")
   if (folders) band(folders)
+  document.querySelectorAll("[data-grid-band]").forEach((el) => band(el))
   const roadmap = q(".roadmap")
   if (roadmap) {
     const pinned = () => {

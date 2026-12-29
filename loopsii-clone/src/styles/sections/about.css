@@ -1,0 +1,102 @@
+/* Halaman Tentang (/tentang). */
+
+.about-title {
+  font-size: calc(170 * var(--spacing-head));
+  letter-spacing: -0.04em;
+  font-variation-settings: "wght" 600;
+  line-height: 0.92;
+}
+@media screen and (width<=1023px) {
+  .about-title {
+    font-size: calc(96 * var(--spacing));
+  }
+}
+@media screen and (width<=479px) {
+  .about-title {
+    font-size: calc(56 * var(--spacing));
+  }
+}
+
+.about-stat {
+  font-size: calc(96 * var(--spacing));
+  letter-spacing: -0.04em;
+  font-variation-settings: "wght" 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+@media screen and (width<=1023px) {
+  .about-stat {
+    font-size: calc(64 * var(--spacing));
+  }
+}
+@media screen and (width<=479px) {
+  .about-stat {
+    font-size: calc(44 * var(--spacing));
+  }
+}
+
+/* Bentuk petak di hero. */
+.about-tile_shape {
+  will-change: transform;
+}
+.about-shape--circle {
+  border-radius: 50%;
+}
+.about-shape--quarter {
+  border-top-left-radius: 100%;
+}
+.about-shape--quarter-r {
+  border-bottom-right-radius: 100%;
+}
+.about-shape--half {
+  border-radius: 999px 999px 0 0;
+}
+.about-shape--half-b {
+  border-radius: 0 0 999px 999px;
+}
+.about-shape--diamond {
+  scale: 0.72;
+  rotate: 45deg;
+}
+.about-shape--square {
+  border-radius: calc(var(--spacing) * 14);
+}
+
+/* Sorotan kata kunci di pernyataan nilai. */
+.about-mark {
+  position: relative;
+  z-index: 0;
+  white-space: nowrap;
+  padding: 0 0.12em;
+}
+.about-mark_bg {
+  position: absolute;
+  inset: 0.06em 0 0;
+  z-index: -1;
+  border-radius: 0.18em;
+  transform-origin: left center;
+}
+
+/* Onboarding. */
+.about-step_num {
+  font-size: calc(260 * var(--spacing));
+  letter-spacing: -0.06em;
+  font-variation-settings: "wght" 700;
+  line-height: 0.8;
+}
+@media screen and (width<=1023px) {
+  .about-step_num {
+    font-size: calc(180 * var(--spacing));
+  }
+}
+.about-steps_dot {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.about-steps_dot.is-on {
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  color: #fff;
+}
